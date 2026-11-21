@@ -560,21 +560,21 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3 cursor-pointer" onClick={() => (window.location.href = '/')}>
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 border border-cyan-400/30">
+              <div className="w-10 h-10 rounded-xl bg-blue-600 dark:bg-blue-500 flex items-center justify-center shadow-md shadow-blue-500/20 border border-blue-400/30">
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <div>
                 <span className="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white font-outfit">
-                  Engineering <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-cyan-400 dark:to-blue-400">SuperHub</span>
+                  Engineering <span className="text-blue-600 dark:text-cyan-400">SuperHub</span>
                 </span>
-                <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+                <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                   PRO
                 </span>
               </div>
             </div>
             <nav className="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
               <a href="#live-telemetry" className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse motion-reduce:animate-none" />
                 Live Telemetry
               </a>
               <a href="#disciplines" className="hover:text-blue-600 dark:hover:text-cyan-400 transition-colors">6 Core Disciplines</a>
@@ -589,7 +589,7 @@ export default function LandingPage() {
                   href="https://financialhub.calculatorfree.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition-all hover:scale-105 shadow-xs"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-700 dark:text-emerald-300 text-xs font-semibold transition-colors shadow-xs"
                   title="Open Financial Hub - Financial Intelligence & Wealth Engine"
                 >
                   <TrendingUp className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -601,7 +601,7 @@ export default function LandingPage() {
                   href="https://health-hub.calculatorfree.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-xs font-semibold transition-all hover:scale-105 shadow-xs"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 border border-rose-200/80 dark:border-rose-800/60 text-rose-700 dark:text-rose-300 text-xs font-semibold transition-colors shadow-xs"
                   title="Open Health Hub - Health Analytics & Vitals Engine"
                 >
                   <Activity className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
@@ -613,7 +613,7 @@ export default function LandingPage() {
                   href="https://snowdaycalculatorfree.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-900/60 border border-sky-200/80 dark:border-sky-800/60 text-sky-700 dark:text-sky-300 text-xs font-semibold transition-all hover:scale-105 shadow-xs"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 dark:bg-sky-950/40 dark:hover:bg-sky-900/60 border border-sky-200/80 dark:border-sky-800/60 text-sky-700 dark:text-sky-300 text-xs font-semibold transition-colors shadow-xs"
                   title="Open Weather Hub - Snow Day & Climate Predictor"
                 >
                   <CloudSun className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
@@ -625,7 +625,7 @@ export default function LandingPage() {
                   href="https://invoicegenius.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition-all hover:scale-105 shadow-xs"
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/60 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold transition-colors shadow-xs"
                   title="Open Invoice Genius - Free Online Invoice & Billing Generator"
                 >
                   <FileText className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
@@ -636,7 +636,7 @@ export default function LandingPage() {
 
               <button
                 onClick={toggleTheme}
-                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-amber-500 dark:hover:text-amber-400 transition-all hover:scale-105"
+                className="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-amber-500 dark:hover:text-amber-400 transition-colors"
                 title="Toggle Light / Dark Mode"
                 aria-label="Toggle theme"
               >
@@ -666,15 +666,15 @@ export default function LandingPage() {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-cyan-300 text-xs font-mono font-semibold px-4 py-1.5 rounded-full mb-6 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-cyan-300 text-xs font-medium px-4 py-1.5 rounded-full mb-6 backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            IEEE • ASME • IEC • IS STANDARD VERIFIED
+            <span>IEEE, ASME, IEC, IS Standard Verified</span>
           </div>
 
           {/* Main Title */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight font-outfit leading-tight mb-6">
             Multi-Discipline Engineering <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300">
+            <span className="text-cyan-400 dark:text-cyan-300">
               Calculation Suite & Visualizers
             </span>
           </h1>
@@ -868,7 +868,7 @@ export default function LandingPage() {
         <div className="absolute inset-0 opacity-5 blueprint-grid pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-medium mb-2">
               <Sparkles className="w-4 h-4" /> Live Visual Computing
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit text-white">
@@ -926,14 +926,14 @@ export default function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-12">
             <div>
-              <div className="inline-flex items-center gap-2 text-blue-600 dark:text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+              <div className="inline-flex items-center gap-2 text-blue-600 dark:text-cyan-400 text-xs font-medium mb-2">
                 <TrendingUp className="w-4 h-4" /> Frequently Used
               </div>
               <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white font-outfit">Popular Engineering Tools</h2>
             </div>
             <button
               onClick={() => goToCalc('electrical')}
-              className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm transition-all"
+              className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 bg-white dark:bg-slate-800 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm transition-colors"
             >
               View Full Index <ArrowRight className="w-4 h-4" />
             </button>
@@ -976,7 +976,7 @@ export default function LandingPage() {
       <section id="formulas" className="py-20 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-2 text-cyan-400 text-xs font-medium mb-2">
               <BookOpen className="w-4 h-4" /> Verified Equations
             </div>
             <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit text-white">
@@ -1022,21 +1022,21 @@ export default function LandingPage() {
       {/* ══════════════════════════════════════════════════════════════════════
           6. PROFESSIONAL REPORT & DOSSIER CTA
       ══════════════════════════════════════════════════════════════════════ */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 text-white">
+      <section className="py-20 bg-slate-900 border-y border-slate-800 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 text-cyan-200 text-xs font-mono font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-2 text-cyan-300 text-xs font-medium mb-3">
             <Award className="w-4 h-4" /> Client-Ready Calculation Dossiers
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold font-outfit mb-4">
             Generate Formal Engineering Reports (PDF)
           </h2>
-          <p className="text-blue-100 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
+          <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed mb-8">
             Create professional calculation sheets with project metadata, governing equation documentation, compliance stamps, and reviewer sign-offs.
           </p>
 
           <button
             onClick={() => goToCalc('electrical')}
-            className="inline-flex items-center gap-3 bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm sm:text-base px-8 py-3.5 rounded-2xl shadow-2xl shadow-blue-900/40 hover:scale-105 transition-all"
+            className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm sm:text-base px-8 py-3.5 rounded-2xl shadow-xl shadow-blue-900/30 transition-colors"
           >
             <Calculator className="w-5 h-5" />
             Open Engineering SuperHub
@@ -1054,21 +1054,21 @@ export default function LandingPage() {
             {/* Column 1: Brand & Identity */}
             <div className="lg:col-span-2 space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 border border-cyan-400/30">
+                <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center shadow-md shadow-blue-500/20 border border-blue-400/30">
                   <Sparkles className="w-5 h-5 text-white" />
                 </div>
                 <div>
                   <span className="text-lg font-extrabold tracking-tight text-white font-outfit">
-                    Engineering <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">SuperHub</span>
+                    Engineering <span className="text-blue-500 dark:text-cyan-400">SuperHub</span>
                   </span>
-                  <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                  <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                     PRO
                   </span>
                 </div>
               </div>
 
               <p className="text-xs text-slate-400 leading-relaxed max-w-sm">
-                Next-generation computational platform delivering 180+ multi-discipline engineering solvers, real-time 2D simulation studios, and formal client-ready PDF calculation dossiers.
+                Professional computational platform delivering 180+ multi-discipline engineering solvers, real-time 2D simulation studios, and formal client-ready PDF calculation dossiers.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-1 font-mono text-[10px]">
@@ -1276,7 +1276,7 @@ export default function LandingPage() {
           </div>
 
           {/* Bottom Sub-Footer Bar */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 font-mono">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
             <div>
               © {new Date().getFullYear()}{' '}
               <a
@@ -1286,8 +1286,8 @@ export default function LandingPage() {
                 className="text-slate-300 hover:text-cyan-400 font-semibold underline transition-colors"
               >
                 calculatorfree.in
-              </a>{' '}
-              — All Rights Reserved.
+              </a>
+              . All rights reserved.
             </div>
             <div className="text-center sm:text-right text-slate-400">
               Part of our{' '}
@@ -1300,7 +1300,7 @@ export default function LandingPage() {
               >
                 CalculatorFree
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://freeyoutubetools.com/"
                 target="_blank"
@@ -1309,7 +1309,7 @@ export default function LandingPage() {
               >
                 Free YouTube Tools
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://mytempmails.com/"
                 target="_blank"
@@ -1318,7 +1318,7 @@ export default function LandingPage() {
               >
                 My Temp Mails
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://imagecompress.in/"
                 target="_blank"
@@ -1327,7 +1327,7 @@ export default function LandingPage() {
               >
                 Image Compress
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://rannabanna.co.in/"
                 target="_blank"
@@ -1336,7 +1336,7 @@ export default function LandingPage() {
               >
                 Bengali Recipe
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://invoicegenius.in/"
                 target="_blank"

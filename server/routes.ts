@@ -22,17 +22,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Serve static assets from public directory (without hijacking root index)
   app.use(express.static(path.join(process.cwd(), 'public'), { index: false }));
 
-  // Serve SEO files
+  // Serve SEO & AI files
   app.get('/sitemap.xml', (req, res) => {
     res.sendFile(path.join(process.cwd(), 'public', 'sitemap.xml'));
   });
   app.get('/robots.txt', (req, res) => {
     res.sendFile(path.join(process.cwd(), 'public', 'robots.txt'));
   });
+  app.get('/llms.txt', (req, res) => {
+    res.sendFile(path.join(process.cwd(), 'public', 'llms.txt'));
+  });
 
-  // If a legacy static HTML exists in public/calculators, serve it; otherwise pass to Vite/SPA
-  app.get('/calculators/:calculator', (req, res, next) => {
-    const calculatorFile = path.join(process.cwd(), 'public', 'calculators', `${req.params.calculator}.html`);
+  // If a static HTML exists in public/calculators, serve it; otherwise pass to Vite/SPA
+  app.get(['/calculators/:calculator', '/calculators/:discipline/:calculator'], (req, res, next) => {
+    const calcName = req.params.calculator;
+    const calculatorFile = path.join(process.cwd(), 'public', 'calculators', `${calcName}.html`);
     if (fs.existsSync(calculatorFile)) {
       return res.sendFile(calculatorFile);
     }

@@ -119,12 +119,6 @@ export function useSeo({
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'USD',
-          },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            reviewCount: '890',
-            ratingCount: '14250'
           }
         },
         {

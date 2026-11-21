@@ -176,15 +176,15 @@ export default function CalculatorLayout() {
           <div className="flex justify-between items-center h-16 gap-3">
             {/* Logo */}
             <div className="flex items-center space-x-2.5 cursor-pointer flex-shrink-0" onClick={() => (window.location.href = '/')}>
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center shadow-md shadow-cyan-500/20 border border-cyan-400/30">
+              <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-md shadow-blue-500/20 border border-blue-400/30">
                 <Sparkles className="w-4 h-4 text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
                   <span className="font-outfit text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
-                    Engineering <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-cyan-400 dark:to-blue-500">SuperHub</span>
+                    Engineering <span className="text-blue-600 dark:text-cyan-400">SuperHub</span>
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                  <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
                     PRO
                   </span>
                 </div>
@@ -361,7 +361,7 @@ export default function CalculatorLayout() {
           <aside className="lg:col-span-3 space-y-6">
             <Card className="border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-xl">
               <CardHeader className="p-4 border-b border-slate-200/80 dark:border-slate-800/80">
-                <CardTitle className="text-xs uppercase font-mono font-bold tracking-wider text-slate-500 dark:text-slate-400">
+                <CardTitle className="text-xs font-semibold text-slate-500 dark:text-slate-400">
                   Engineering Disciplines
                 </CardTitle>
               </CardHeader>
@@ -374,7 +374,7 @@ export default function CalculatorLayout() {
                       key={d.id}
                       variant="ghost"
                       onClick={() => handleSelectDiscipline(d.id)}
-                      className={`w-full justify-start h-10 text-xs rounded-xl font-medium transition-all ${
+                      className={`w-full justify-start h-10 text-xs rounded-xl font-medium transition-colors ${
                         isActive
                           ? 'bg-blue-600 text-white hover:bg-blue-600 shadow-md shadow-blue-500/25 font-semibold'
                           : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -391,7 +391,7 @@ export default function CalculatorLayout() {
             {/* Quick Interactive Simulators Section */}
             <Card className="border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-xl">
               <CardHeader className="p-4 border-b border-slate-200/80 dark:border-slate-800/80">
-                <CardTitle className="text-xs uppercase font-mono font-bold tracking-wider text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
+                <CardTitle className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   Interactive Simulators
                 </CardTitle>
@@ -405,7 +405,7 @@ export default function CalculatorLayout() {
                       key={sim.id}
                       variant="ghost"
                       onClick={() => handleSelectDiscipline(sim.id)}
-                      className={`w-full justify-between h-10 text-xs rounded-xl font-medium transition-all ${
+                      className={`w-full justify-between h-10 text-xs rounded-xl font-medium transition-colors ${
                         isActive
                           ? 'bg-cyan-600 text-white hover:bg-cyan-600 font-semibold'
                           : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80'
@@ -425,7 +425,7 @@ export default function CalculatorLayout() {
             </Card>
 
             {/* Standards & Reports Shortcut */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/60 dark:from-slate-900 dark:to-slate-950 border border-blue-200/80 dark:border-slate-800 text-xs space-y-3 shadow-sm">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-xs space-y-3 shadow-sm">
               <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                 <Printer className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                 Calculation Dossier
@@ -449,7 +449,7 @@ export default function CalculatorLayout() {
 
             {/* Bottom Ad Banner */}
             <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800">
-              <h3 className="text-xs text-slate-400 dark:text-slate-500 text-center mb-2 uppercase tracking-wider font-mono">
+              <h3 className="text-xs text-slate-400 dark:text-slate-500 text-center mb-2">
                 Advertisement & Sponsored Tools
               </h3>
               <GoogleAd />
@@ -477,7 +477,7 @@ export default function CalculatorLayout() {
 
             {/* Column 2: 6 Core Disciplines */}
             <div className="space-y-2">
-              <h4 className="font-mono font-bold uppercase tracking-wider text-slate-200 text-xs">
+              <h4 className="font-semibold text-slate-200 text-xs">
                 Disciplines
               </h4>
               <ul className="space-y-1.5 text-xs">
@@ -491,7 +491,7 @@ export default function CalculatorLayout() {
 
             {/* Column 3: Web Tools Ecosystem */}
             <div className="space-y-2">
-              <h4 className="font-mono font-bold uppercase tracking-wider text-slate-200 text-xs">
+              <h4 className="font-semibold text-slate-200 text-xs">
                 Web Tools
               </h4>
               <ul className="space-y-2 text-xs">
@@ -514,7 +514,7 @@ export default function CalculatorLayout() {
                     rel="noopener noreferrer"
                     className="group flex items-center gap-1.5 text-slate-300 hover:text-red-400 transition-colors"
                   >
-                    <svg className="w-3.5 h-3.5 text-red-500 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
+                    <svg aria-hidden="true" className="w-3.5 h-3.5 text-red-500 fill-current group-hover:scale-110 transition-transform" viewBox="0 0 24 24">
                       <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                     </svg>
                     <span className="font-medium">Free YouTube Tools</span>
@@ -574,7 +574,7 @@ export default function CalculatorLayout() {
 
             {/* Column 4: Quick Actions */}
             <div className="space-y-2">
-              <h4 className="font-mono font-bold uppercase tracking-wider text-slate-200 text-xs">
+              <h4 className="font-semibold text-slate-200 text-xs">
                 Tools & Reports
               </h4>
               <ul className="space-y-1.5 text-xs">
@@ -600,7 +600,7 @@ export default function CalculatorLayout() {
           </div>
 
           {/* Sub-Footer */}
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 font-mono">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
             <div>
               © {new Date().getFullYear()}{' '}
               <a
@@ -610,8 +610,8 @@ export default function CalculatorLayout() {
                 className="text-slate-300 hover:text-cyan-400 font-semibold underline transition-colors"
               >
                 calculatorfree.in
-              </a>{' '}
-              — All Rights Reserved.
+              </a>
+              . All rights reserved.
             </div>
             <div className="text-slate-400">
               Part of our{' '}
@@ -624,7 +624,7 @@ export default function CalculatorLayout() {
               >
                 CalculatorFree
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://freeyoutubetools.com/"
                 target="_blank"
@@ -633,7 +633,7 @@ export default function CalculatorLayout() {
               >
                 Free YouTube Tools
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://mytempmails.com/"
                 target="_blank"
@@ -642,7 +642,7 @@ export default function CalculatorLayout() {
               >
                 My Temp Mails
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://imagecompress.in/"
                 target="_blank"
@@ -651,7 +651,7 @@ export default function CalculatorLayout() {
               >
                 Image Compress
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://rannabanna.co.in/"
                 target="_blank"
@@ -660,7 +660,7 @@ export default function CalculatorLayout() {
               >
                 Bengali Recipe
               </a>{' '}
-              •{' '}
+              |{' '}
               <a
                 href="https://invoicegenius.in/"
                 target="_blank"

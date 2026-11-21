@@ -1,0 +1,56 @@
+# Engineering SuperHub
+> Free Multi-Discipline Engineering Calculators, Simulators, and IEEE/ASME Compliant Analytical Tools.
+
+Engineering SuperHub (https://engineering.calculatorfree.in/) is a professional engineering computation platform covering 180+ verified engineering calculators across 6 core disciplines. Every calculator is designed with step-by-step mathematical formulations, governing standard references (IEEE, ASME, IEC, IS, ACI), and live interactive 2D simulation studios.
+
+## Core Disciplines & Calculators
+- Electrical Engineering: https://engineering.calculatorfree.in/calculators/electrical
+  - Cable Sizing & Voltage Drop (IEC 60364 / NEC)
+  - Transformer Tan Delta, Oil BDV & DGA Analysis (IEEE C57 / IEC 60076)
+  - Induction Motor Torque-Slip & Efficiency
+  - Solar PV Array Sizing, Battery Storage & MPPT
+  - Short Circuit Current Calculation (MVA Method)
+  - Resonance, Impedance, and AC Circuit Analysis
+
+- Mechanical Engineering: https://engineering.calculatorfree.in/calculators/mechanical
+  - Beam SFD & BMD Interactive 2D Visualizer
+  - Mohr's Circle 2D Stress Tensor Analysis
+  - ASME Section VIII Pressure Vessel Shell & Head Thickness
+  - Gear Design (Spur, Helical, Bevel) & Torque Ratings
+  - Shaft Torsion, Deflection & Fatigue Safety Factors
+  - Spring Design (Helical Compression & Extension)
+
+- Civil Engineering: https://engineering.calculatorfree.in/calculators/civil
+  - Reinforced Concrete (RCC) Beam & Column Design (IS 456 / ACI 318)
+  - Steel I-Beam Section Modulus & Moment Capacity
+  - Terzaghi Soil Bearing Capacity & Foundation Sizing
+  - Concrete Mix Design (M20, M25, M30, M40)
+  - Retaining Wall Stability & Overturning Analysis
+
+- Fluid Mechanics: https://engineering.calculatorfree.in/calculators/fluid
+  - Reynolds Number & Flow Regime Classification
+  - Darcy-Weisbach Pipe Friction Factor & Head Loss
+  - Manning's Equation for Open Channel Flow
+  - Centrifugal Pump Sizing, System Curve & NPSH Availability
+  - Orifice Flow Meter & Venturi Discharge Coefficient
+
+- Thermodynamics & Heat Transfer: https://engineering.calculatorfree.in/calculators/thermodynamics
+  - IAPWS-IF97 Industrial Steam Tables (Saturated & Superheated)
+  - Psychrometric Air Properties & Enthalpy Chart
+  - HVAC Duct Sizing (Equal Friction & Velocity Reduction)
+  - Heat Exchanger LMTD & NTU Effectiveness
+  - Thermal Conduction, Convection & Radiation Solvers
+
+- Engineering Mathematics: https://engineering.calculatorfree.in/calculators/math
+  - Factor Calculator (Prime Factors, Factor Pairs, GCF/LCM, Polynomials)
+  - Matrix Operations (Determinant, Inverse, Eigenvalues)
+  - Numerical Integration & Differential Equations
+
+## Interactive 2D Simulation Studios
+- Beam SFD & BMD Visualizer: https://engineering.calculatorfree.in/calculators/beam-visualizer
+- Mohr's Circle 2D Stress Tensor: https://engineering.calculatorfree.in/calculators/mohrs-circle
+- 3-Phase AC Phasor & Waveforms Studio: https://engineering.calculatorfree.in/calculators/phasor-visualizer
+- Factor Calculator Studio: https://engineering.calculatorfree.in/calculators/factor-calculator
+
+## Sitemap
+Full index of 180+ tools: https://engineering.calculatorfree.in/sitemap.xml
