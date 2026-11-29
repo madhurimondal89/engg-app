@@ -60,7 +60,8 @@ body {
     color: var(--primary-blue);
 }
 
-.logo h1 {
+.logo h1,
+.logo .brand-name {
     font-size: 1.5rem;
     font-weight: 700;
     color: var(--charcoal);
