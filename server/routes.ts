@@ -19,6 +19,11 @@ interface SharedCalculation {
 const sharedCalculations = new Map<string, SharedCalculation>();
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Redirect .html calculator URLs to clean non-.html canonical URLs before static middleware (301 Permanent)
+  app.get('/calculators/:calculator.html', (req, res) => {
+    return res.redirect(301, `/calculators/${req.params.calculator}`);
+  });
+
   // Serve static assets from public directory (without hijacking root index)
   app.use(express.static(path.join(process.cwd(), 'public'), { index: false }));
 
@@ -34,11 +39,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
   app.get('/llms-full.txt', (req, res) => {
     res.sendFile(path.join(process.cwd(), 'public', 'llms-full.txt'));
-  });
-
-  // Redirect .html calculator URLs to clean non-.html canonical URLs (301 Permanent)
-  app.get('/calculators/:calculator.html', (req, res) => {
-    return res.redirect(301, `/calculators/${req.params.calculator}`);
   });
 
   // If a static HTML exists in public/calculators, serve it; otherwise pass to Vite/SPA
