@@ -9,8 +9,8 @@ interface SeoProps {
 }
 
 const PRODUCTION_DOMAIN = 'https://engineering.calculatorfree.in';
-const DEFAULT_TITLE = 'Engineering SuperHub - Free 180+ Multi-Discipline Engineering Calculators & Simulators';
-const DEFAULT_DESC = 'State-of-the-art free multi-discipline engineering calculator suite. Solve 180+ calculations for Electrical, Mechanical, Civil, Fluid Mechanics, Thermodynamics, and Math with interactive 2D SFD/BMD, Mohr\'s Circle, AC Phasors, Steam Tables & IEEE/ASME compliant PDF reports.';
+const DEFAULT_TITLE = 'Engineering SuperHub — 180+ Free Engineering Calculators';
+const DEFAULT_DESC = 'Free 180+ engineering calculators for Electrical, Mechanical, Civil, Fluid, Thermodynamics, and Math with 2D SFD/BMD, Mohr\'s Circle, and IEEE/ASME reports.';
 
 export function useSeo({
   title,
@@ -20,36 +20,35 @@ export function useSeo({
   canonicalUrl,
 }: SeoProps) {
   useEffect(() => {
-    // 1. Dynamic Page Title Calculation
+    // 1. Dynamic Page Title Calculation (target 50-60 chars)
     let pageTitle = DEFAULT_TITLE;
     if (calculator === 'factor-calculator' || calculator === 'factor') {
-      pageTitle = 'Factor Calculator - Prime Factors, Factor Pairs & GCF/LCM | Engineering SuperHub';
+      pageTitle = 'Factor Calculator — Prime Factors & GCF | Engineering SuperHub';
     } else if (calculator) {
       const formattedCalc = calculator
         .split('-')
         .map(w => w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ');
-      const formattedDisc = discipline
-        ? discipline.charAt(0).toUpperCase() + discipline.slice(1)
-        : 'Engineering';
-      pageTitle = `${formattedCalc} Calculator - ${formattedDisc} Engineering Suite | Engineering SuperHub`;
+      const candidate = `${formattedCalc} Calculator | Engineering SuperHub`;
+      pageTitle = candidate.length <= 62 ? candidate : `${formattedCalc} Calculator`;
     } else if (discipline) {
       const formattedDisc = discipline.charAt(0).toUpperCase() + discipline.slice(1);
-      pageTitle = `${formattedDisc} Engineering Calculators & Simulators | Engineering SuperHub`;
+      pageTitle = `${formattedDisc} Engineering Calculators | Engineering SuperHub`;
     } else if (title) {
       pageTitle = `${title} | Engineering SuperHub`;
     }
     document.title = pageTitle;
 
-    // 2. Dynamic Meta Description
+    // 2. Dynamic Meta Description (target 140-155 chars)
     let pageDesc = description;
     if (!pageDesc) {
       if (calculator === 'factor-calculator' || calculator === 'factor') {
-        pageDesc = 'Free online Factor Calculator. Find all positive and negative factors, prime factorization tree, factor pairs, GCF, LCM, and quadratic polynomial factoring with instant step-by-step mathematical solutions.';
+        pageDesc = 'Free online Factor Calculator. Find positive and negative factors, prime factorization trees, factor pairs, GCF, and LCM with step-by-step solutions.';
       } else if (calculator) {
-        pageDesc = `Free online ${calculator.replace(/-/g, ' ')} calculator. Compute with step-by-step engineering formulas, governing equations, unit conversions, and IEEE/ASME verified calculation reports.`;
+        const calcLabel = calculator.replace(/-/g, ' ');
+        pageDesc = `Free ${calcLabel} calculator with step-by-step engineering formulas, governing equations, unit conversions, and IEEE/ASME verified calculation reports.`;
       } else if (discipline) {
-        pageDesc = `Comprehensive ${discipline} engineering calculations, formulas, 2D visualizers, and standard IEEE / ASME / IS verified tools.`;
+        pageDesc = `Free ${discipline} engineering calculators, governing formulas, 2D visualizers, and IEEE, ASME, and IS standard verified calculation tools online.`;
       } else {
         pageDesc = DEFAULT_DESC;
       }

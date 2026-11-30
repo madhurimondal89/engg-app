@@ -23,6 +23,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get('/calculators/:calculator.html', (req, res) => {
     return res.redirect(301, `/calculators/${req.params.calculator}`);
   });
+  app.get('/calculators/:discipline/:calculator.html', (req, res) => {
+    return res.redirect(301, `/calculators/${req.params.discipline}/${req.params.calculator}`);
+  });
 
   // Serve static assets from public directory (without hijacking root index)
   app.use(express.static(path.join(process.cwd(), 'public'), { index: false }));
@@ -41,8 +44,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.sendFile(path.join(process.cwd(), 'public', 'llms-full.txt'));
   });
 
-  // If a static HTML exists in public/calculators, serve it; otherwise pass to Vite/SPA
-  app.get(['/calculators/:calculator', '/calculators/:discipline/:calculator'], (req, res, next) => {
+  // Serve standalone static HTML ONLY on /calculators/:calculator (so /calculators/:discipline/:calculator keeps its own self-canonical)
+  app.get('/calculators/:calculator', (req, res, next) => {
     const calcName = req.params.calculator;
     const calculatorFile = path.join(process.cwd(), 'public', 'calculators', `${calcName}.html`);
     if (fs.existsSync(calculatorFile)) {

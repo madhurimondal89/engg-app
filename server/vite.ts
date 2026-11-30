@@ -91,6 +91,7 @@ export function serveStatic(app: Express) {
 
   app.use(
     express.static(distPath, {
+      index: false,
       maxAge: "1d",
       setHeaders: (res, filePath) => {
         if (filePath.includes(`${path.sep}assets${path.sep}`) || filePath.includes("/assets/")) {

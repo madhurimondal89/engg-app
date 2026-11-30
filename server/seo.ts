@@ -3,59 +3,92 @@ import path from "path";
 
 const DOMAIN = "https://engineering.calculatorfree.in";
 
-const DISCIPLINES: Record<string, { label: string; standards: string; summary: string }> = {
+const DISCIPLINES: Record<
+  string,
+  { label: string; standards: string; summary: string; methodology: string; applications: string }
+> = {
   electrical: {
     label: "Electrical & Electronics Engineering",
     standards: "IEEE C57, IEC 60076, IEC 60364, NEC, AS/NZS 3008",
-    summary: "Solve cable sizing, voltage drop, transformer Tan Delta, oil BDV, DGA, induction motor torque-slip, solar PV array sizing, short-circuit MVA, and AC circuit analysis.",
+    summary:
+      "Solve cable sizing, voltage drop, transformer Tan Delta, oil BDV, DGA, induction motor torque-slip, solar PV array sizing, short-circuit MVA, and AC circuit analysis.",
+    methodology:
+      "Electrical calculations apply steady-state phasor equations, thermal ampacity derating factors, symmetrical fault impedance matrices, and IEEE/IEC insulation diagnostic thresholds to ensure safe conductor and switchgear selection.",
+    applications:
+      "Used by power systems engineers, substation commissioning teams, MEP designers, and electrical contractors for industrial distribution networks, solar PV plants, and motor control centers.",
   },
   mechanical: {
     label: "Mechanical Engineering",
     standards: "ASME Section VIII, ISO 281, AGMA, Shigley Machine Design",
-    summary: "Compute beam SFD/BMD, Mohr's circle principal stresses, pressure vessel shell thickness, spur/helical gear ratings, shaft torsion, and helical spring design.",
+    summary:
+      "Compute beam SFD/BMD, Mohr's circle principal stresses, pressure vessel shell thickness, spur/helical gear ratings, shaft torsion, and helical spring design.",
+    methodology:
+      "Mechanical solvers evaluate Euler-Bernoulli beam bending moments, 2D stress tensor invariants, ASME Boiler and Pressure Vessel Code wall-thickness criteria, and AGMA contact/bending fatigue safety factors.",
+    applications:
+      "Applied in structural machinery design, rotating equipment sizing, pressure vessel fabrication, automotive drivetrain analysis, and aerospace component stress verification.",
   },
   civil: {
     label: "Civil & Structural Engineering",
     standards: "IS 456, IS 1893, ACI 318, AISC 360",
-    summary: "Design reinforced concrete (RCC) beams and columns, steel I-beam section modulus, Terzaghi soil bearing capacity, M20/M25 concrete mix proportions, and retaining walls.",
+    summary:
+      "Design reinforced concrete (RCC) beams and columns, steel I-beam section modulus, Terzaghi soil bearing capacity, M20/M25 concrete mix proportions, and retaining walls.",
+    methodology:
+      "Structural solvers implement limit-state design checks for flexural capacity, shear reinforcement spacing, Terzaghi ultimate bearing capacity factors, and volumetric concrete batching ratios.",
+    applications:
+      "Essential for structural consultants, site engineers, geotechnical analysts, and quantity surveyors working on residential, commercial, bridge, and foundation projects.",
   },
   fluid: {
     label: "Fluid Mechanics & Hydraulics",
     standards: "ASME MFC, Crane TP-410, Colebrook-White, Manning",
-    summary: "Calculate Reynolds number, Darcy-Weisbach pipe friction head loss, Manning's open-channel flow, centrifugal pump NPSH, and orifice/venturi discharge.",
+    summary:
+      "Calculate Reynolds number, Darcy-Weisbach pipe friction head loss, Manning's open-channel flow, centrifugal pump NPSH, and orifice/venturi discharge.",
+    methodology:
+      "Hydraulic models solve the Colebrook-White implicit friction factor equation, Bernoulli energy balance with minor fitting losses, and Net Positive Suction Head margins to prevent pump cavitation.",
+    applications:
+      "Used across water supply pipelines, wastewater treatment channels, chemical process piping, HVAC chilled-water loops, and municipal stormwater drainage design.",
   },
   thermodynamics: {
     label: "Thermodynamics & Heat Transfer",
     standards: "IAPWS-IF97, ASHRAE Fundamentals, TEMA",
-    summary: "Evaluate saturated and superheated steam tables, psychrometric air properties, HVAC duct sizing, LMTD/NTU heat exchangers, and conduction/convection rates.",
+    summary:
+      "Evaluate saturated and superheated steam tables, psychrometric air properties, HVAC duct sizing, LMTD/NTU heat exchangers, and conduction/convection rates.",
+    methodology:
+      "Thermodynamic engines use IAPWS-IF97 steam state formulations, moist-air psychrometric enthalpy relations, Log Mean Temperature Difference (LMTD) correction factors, and equal-friction duct sizing.",
+    applications:
+      "Relied upon by thermal power plant engineers, HVAC system designers, refrigeration specialists, and process heat-exchanger engineers.",
   },
   math: {
     label: "Engineering Mathematics & Solvers",
     standards: "Symbolic Algebra, Linear Algebra, Numerical Methods",
-    summary: "Solve prime factorizations, GCF/LCM, polynomial factoring, matrix determinants and eigenvalues, differential equations, unit conversions, and 2D function graphing.",
+    summary:
+      "Solve prime factorizations, GCF/LCM, polynomial factoring, matrix determinants and eigenvalues, differential equations, unit conversions, and 2D function graphing.",
+    methodology:
+      "Mathematical modules perform exact integer factorization, Gaussian elimination for linear systems, Runge-Kutta numerical ODE integration, and dimensional SI/Imperial unit conversions.",
+    applications:
+      "Supports engineering students, researchers, and analysts solving symbolic algebra, control-system matrices, and applied calculus problems.",
   },
 };
 
 const STUDIOS: Record<string, { title: string; h1: string; desc: string }> = {
   "beam-visualizer": {
-    title: "Beam SFD & BMD Visualizer - Interactive 2D Simulation Studio | Engineering SuperHub",
+    title: "Beam SFD & BMD Visualizer | Engineering SuperHub",
     h1: "Beam SFD & BMD Visualizer (2D Structural Studio)",
     desc: "Interactive 2D beam deflection, shear force diagram (SFD), and bending moment diagram (BMD) simulator with point loads, UDL, and support reactions.",
   },
   "mohrs-circle": {
-    title: "Mohr's Circle 2D Stress Tensor Studio | Engineering SuperHub",
+    title: "Mohr's Circle 2D Stress Tensor | Engineering SuperHub",
     h1: "Mohr's Circle 2D Stress Tensor Studio",
     desc: "Compute principal stresses, maximum shear stress, and principal orientation angles with interactive 2D Mohr's circle graphical rendering.",
   },
   "phasor-visualizer": {
-    title: "3-Phase AC Phasor & Waveforms Studio | Engineering SuperHub",
+    title: "3-Phase AC Phasor Studio | Engineering SuperHub",
     h1: "3-Phase AC Phasor & Waveforms Studio",
     desc: "Interactive 3-phase alternating current phasor diagram and sine waveform generator for balanced and unbalanced power systems engineering.",
   },
   "factor-calculator": {
-    title: "Factor Calculator - Prime Factors, Factor Pairs & GCF/LCM | Engineering SuperHub",
+    title: "Factor Calculator — Prime Factors & GCF | Engineering SuperHub",
     h1: "Factor Calculator & Prime Factorization Studio",
-    desc: "Free online Factor Calculator. Find all positive and negative factors, prime factorization tree, factor pairs, GCF, LCM, and quadratic polynomial factoring.",
+    desc: "Free online Factor Calculator. Find positive and negative factors, prime factorization trees, factor pairs, GCF, and LCM with step-by-step solutions.",
   },
 };
 
@@ -131,6 +164,8 @@ function buildSsrBody(
   h1: string,
   desc: string,
   standards: string,
+  methodology: string,
+  applications: string,
   breadcrumbs: Array<{ name: string; href: string }>,
   relatedLinks: Array<{ name: string; href: string }>,
 ): string {
@@ -145,38 +180,72 @@ function buildSsrBody(
   const disciplineLinks = Object.entries(DISCIPLINES)
     .map(
       ([id, info]) =>
-        `<li><a href="/calculators/${id}">${escapeHtml(info.label)}</a></li>`,
+        `<li><a href="/calculators/${id}">${escapeHtml(info.label)}</a> — ${escapeHtml(info.summary)}</li>`,
     )
     .join("");
 
   const studioLinks = Object.entries(STUDIOS)
     .map(
       ([id, info]) =>
-        `<li><a href="/calculators/${id}">${escapeHtml(info.h1)}</a></li>`,
+        `<li><a href="/calculators/${id}">${escapeHtml(info.h1)}</a> — ${escapeHtml(info.desc)}</li>`,
     )
     .join("");
 
   const relatedHtml =
     relatedLinks.length > 0
-      ? `<section aria-label="Related Calculators"><h2>Related Engineering Calculators</h2><ul>${relatedLinks
-          .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.name)}</a></li>`)
-          .join("")}</ul></section>`
+      ? `<section aria-label="Related Calculators" class="mt-6">
+    <h2>Related Engineering Calculators</h2>
+    <ul>${relatedLinks
+      .map((l) => `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.name)}</a></li>`)
+      .join("")}</ul>
+  </section>`
       : "";
 
   return `<main class="max-w-5xl mx-auto px-4 py-10 text-slate-900 dark:text-slate-100">
   <nav aria-label="Breadcrumb" class="text-sm text-slate-500 mb-4">${crumbHtml}</nav>
   <h1 class="text-3xl font-bold mb-4">${escapeHtml(h1)}</h1>
   <p class="text-base mb-4">${escapeHtml(desc)}</p>
-  <p class="text-sm text-slate-500 mb-6">Governing Standards: ${escapeHtml(standards)}</p>
+
+  <section aria-label="Engineering Overview" class="mt-6">
+    <h2>Engineering Methodology &amp; Governing Standards</h2>
+    <p><strong>Applicable Standards:</strong> ${escapeHtml(standards)}</p>
+    <p>${escapeHtml(methodology)}</p>
+    <p>${escapeHtml(applications)}</p>
+  </section>
+
+  <section aria-label="How to Use" class="mt-6">
+    <h2>How This Calculation Engine Works</h2>
+    <ol>
+      <li>Select your preferred unit system (SI Metric or US Customary / Imperial) before entering design parameters.</li>
+      <li>Enter known boundary conditions, material properties, or load values into the validated input fields.</li>
+      <li>Inspect real-time intermediate derivations, safety factor checks, and 2D graphical plots where applicable.</li>
+      <li>Export a formal client-ready calculation dossier in PDF format complete with governing equations and compliance stamps.</li>
+    </ol>
+  </section>
+
+  <section aria-label="Frequently Asked Questions" class="mt-6">
+    <h2>Frequently Asked Questions</h2>
+    <h3>Are calculations compliant with international engineering codes?</h3>
+    <p>Yes. All solvers are formulated against published engineering standards including ${escapeHtml(standards)} with transparent equation documentation and unit-consistent derivations.</p>
+    <h3>Can I switch between SI and Imperial units and export reports?</h3>
+    <p>Yes. Every calculator supports instant unit conversion across SI and US Customary units and generates printable engineering calculation sheets with project metadata and reviewer sign-off blocks.</p>
+  </section>
+
   ${relatedHtml}
+
   <section aria-label="Engineering Disciplines" class="mt-8">
-    <h2>Engineering Discipline Hubs</h2>
+    <h2>6 Core Engineering Discipline Hubs</h2>
     <ul>${disciplineLinks}</ul>
   </section>
+
   <section aria-label="Interactive Studios" class="mt-6">
     <h2>Interactive 2D Simulation Studios</h2>
     <ul>${studioLinks}</ul>
   </section>
+
+  <footer class="mt-8 text-sm text-slate-500">
+    <p>Part of the <a href="https://calculatorfree.in/">CalculatorFree</a> network: <a href="https://health-hub.calculatorfree.in/">Health Hub</a> | <a href="https://financialhub.calculatorfree.in/">Financial Hub</a> | <a href="/sitemap.xml">Sitemap</a> | <a href="/llms.txt">LLMs Index</a></p>
+  </footer>
 </main>`;
 }
 
@@ -190,7 +259,8 @@ export function renderDynamicSeo(
 
   if (!isKnown) {
     const title404 = "404 - Page Not Found | Engineering SuperHub";
-    const desc404 = "The requested engineering calculator or page could not be found.";
+    const desc404 =
+      "The requested engineering calculator or page could not be found. Browse 180+ free calculators across 6 engineering disciplines.";
     let out = html
       .replace(/<title>[\s\S]*?<\/title>/i, `<title>${title404}</title>`)
       .replace(/<meta name="title" content="[^"]*"/i, `<meta name="title" content="${title404}"`)
@@ -209,21 +279,24 @@ export function renderDynamicSeo(
     return { status: 404, html: out };
   }
 
-  let title =
-    "Engineering SuperHub - Free 180+ Multi-Discipline Engineering Calculators & Simulators";
+  let title = "Engineering SuperHub — 180+ Free Engineering Calculators";
   let desc =
-    "Free multi-discipline engineering calculator suite. Solve 180+ calculations for Electrical, Mechanical, Civil, Fluid Mechanics, Thermodynamics, and Math with interactive 2D SFD/BMD, Mohr's Circle, AC Phasors, Steam Tables & IEEE/ASME compliant PDF reports.";
-  let h1 = "Engineering SuperHub: 180+ Multi-Discipline Engineering Calculators";
+    "Free 180+ engineering calculators for Electrical, Mechanical, Civil, Fluid, Thermodynamics, and Math with 2D SFD/BMD, Mohr's Circle, and IEEE/ASME reports.";
+  let h1 = "Engineering SuperHub: 180+ Free Engineering Calculators & Visualizers";
   let standards = "IEEE C57, ASME Section VIII, IEC 60076, IS 456, ACI 318, IAPWS-IF97";
+  let methodology =
+    "Engineering SuperHub combines verified analytical solvers with interactive 2D simulation canvases for structural beams, stress tensors, AC phasors, fluid networks, and thermodynamic steam states.";
+  let applications =
+    "Built for practicing electrical, mechanical, civil, HVAC, and process engineers as well as university students preparing formal calculation sheets.";
   const breadcrumbs: Array<{ name: string; href: string }> = [{ name: "Home", href: "/" }];
   const relatedLinks: Array<{ name: string; href: string }> = [];
 
   const parts = cleanPath.split("/").filter(Boolean);
   if (cleanPath === "/calculators" || cleanPath === "/app") {
-    title = "All Engineering Calculators & Simulators | Engineering SuperHub";
+    title = "All Engineering Calculators | Engineering SuperHub";
     desc =
-      "Explore 180+ free online engineering calculators across Electrical, Mechanical, Civil, Fluid, and Thermodynamics disciplines.";
-    h1 = "All Engineering Calculators & Simulation Studios";
+      "Explore 180+ free online engineering calculators across Electrical, Mechanical, Civil, Fluid Mechanics, Thermodynamics, and Engineering Mathematics.";
+    h1 = "All Engineering Calculators & 2D Simulation Studios";
     breadcrumbs.push({ name: "Calculators", href: "/calculators" });
   } else if (parts.length === 2 && parts[0] === "calculators" && STUDIOS[parts[1]]) {
     const studio = STUDIOS[parts[1]];
@@ -236,12 +309,17 @@ export function renderDynamicSeo(
     const discId = parts[1];
     const discInfo = DISCIPLINES[discId];
     const discName = discInfo ? discInfo.label : `${formatSlug(discId)} Engineering`;
-    title = `${discName} Calculators & Simulators | Engineering SuperHub`;
+    const candidateTitle = `${discName} Calculators | Engineering SuperHub`;
+    title = candidateTitle.length <= 62 ? candidateTitle : `${formatSlug(discId)} Calculators | Engineering SuperHub`;
     desc = discInfo
       ? discInfo.summary
-      : `Comprehensive ${discName} calculations, formulas, and standard verified tools.`;
+      : `Free ${discName} calculators, governing formulas, 2D visualizers, and IEEE, ASME, and IS standard verified calculation tools online.`;
     h1 = `${discName} Calculators`;
-    if (discInfo) standards = discInfo.standards;
+    if (discInfo) {
+      standards = discInfo.standards;
+      methodology = discInfo.methodology;
+      applications = discInfo.applications;
+    }
     breadcrumbs.push({ name: "Calculators", href: "/calculators" });
     breadcrumbs.push({ name: discName, href: cleanPath });
 
@@ -256,10 +334,15 @@ export function renderDynamicSeo(
     const discInfo = DISCIPLINES[discId];
     const discLabel = discInfo ? discInfo.label : `${formatSlug(discId)} Engineering`;
     const calcLabel = formatSlug(calcSlug);
-    title = `${calcLabel} Calculator - ${formatSlug(discId)} Engineering | Engineering SuperHub`;
-    desc = `Free online ${calcSlug.replace(/-/g, " ")} calculator. Compute with step-by-step engineering formulas, governing equations, unit conversions, and ${discInfo ? discInfo.standards : "IEEE/ASME"} verified reports.`;
+    const candidateTitle = `${calcLabel} Calculator | Engineering SuperHub`;
+    title = candidateTitle.length <= 62 ? candidateTitle : `${calcLabel} Calculator`;
+    desc = `Free ${calcSlug.replace(/-/g, " ")} calculator with step-by-step engineering formulas, governing equations, unit conversions, and IEEE/ASME verified reports.`;
     h1 = `${calcLabel} Calculator`;
-    if (discInfo) standards = discInfo.standards;
+    if (discInfo) {
+      standards = discInfo.standards;
+      methodology = `${calcLabel} solver applies ${discInfo.methodology.charAt(0).toLowerCase()}${discInfo.methodology.slice(1)}`;
+      applications = discInfo.applications;
+    }
 
     breadcrumbs.push({ name: "Calculators", href: "/calculators" });
     breadcrumbs.push({ name: discLabel, href: `/calculators/${discId}` });
@@ -273,7 +356,6 @@ export function renderDynamicSeo(
       }
     }
   } else if (cleanPath === "/") {
-    // Homepage: include top tools from each discipline
     Array.from(catalog.byDiscipline.entries()).forEach(([discId, list]) => {
       for (const toolPath of list.slice(0, 2)) {
         const slug = toolPath.split("/").pop() || "";
@@ -301,7 +383,15 @@ export function renderDynamicSeo(
     .replace(/<meta name="twitter:description" content="[^"]*"/i, `<meta name="twitter:description" content="${safeDesc}"`)
     .replace(/<meta name="twitter:url" content="[^"]*"/i, `<meta name="twitter:url" content="${canonicalUrl}"`);
 
-  const ssrBody = buildSsrBody(h1, desc, standards, breadcrumbs, relatedLinks);
+  const ssrBody = buildSsrBody(
+    h1,
+    desc,
+    standards,
+    methodology,
+    applications,
+    breadcrumbs,
+    relatedLinks,
+  );
   out = out.replace(`<div id="root"></div>`, `<div id="root">${ssrBody}</div>`);
 
   return { status: 200, html: out };
