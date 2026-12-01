@@ -38,7 +38,7 @@ registerUrl('/calculators', { priority: '0.95', changefreq: 'daily', section: 'C
 registerUrl('/calculators/beam-visualizer', { priority: '0.95', changefreq: 'weekly', section: 'Interactive 2D Studios', name: 'Beam SFD & BMD Visualizer' });
 registerUrl('/calculators/mohrs-circle', { priority: '0.95', changefreq: 'weekly', section: 'Interactive 2D Studios', name: "Mohr's Circle 2D Tensor Studio" });
 registerUrl('/calculators/phasor-visualizer', { priority: '0.95', changefreq: 'weekly', section: 'Interactive 2D Studios', name: '3-Phase AC Phasor & Waveforms Studio' });
-registerUrl('/calculators/factor-calculator', { priority: '0.98', changefreq: 'daily', section: 'Interactive 2D Studios', name: 'Factor Calculator Studio' });
+registerUrl('/calculators/math/factor-calculator', { priority: '0.98', changefreq: 'daily', section: 'Interactive 2D Studios', name: 'Factor Calculator Studio' });
 
 // ─── 3. DISCIPLINE HUBS ───────────────────────────────────────────────────
 registerUrl('/calculators/electrical', { priority: '0.90', changefreq: 'weekly', section: 'Discipline Hubs', name: 'Electrical Engineering Hub' });
@@ -164,11 +164,25 @@ registerUrl('/calculators/math/unit-solver', { priority: '0.90', changefreq: 'we
 registerUrl('/calculators/math/grapher', { priority: '0.90', changefreq: 'weekly', section: 'Mathematics & Solvers', name: '2D Function Grapher Studio' });
 
 // ─── 10. STANDALONE STATIC HTML CALCULATORS ────────────────────────────────
+// Exclude flat slugs that now 301-redirect to canonical nested routes
+const REDIRECTED_FLAT_SLUGS = new Set([
+  'ohms-law',
+  'capacitance',
+  'inductance',
+  'lc-resonant',
+  'capacitor-charge',
+  'resistor-color-code',
+  'wheatstone-bridge',
+  'factor-calculator',
+  'thermodynamics',
+]);
+
 const calculatorsHtmlDir = path.join(PUBLIC_DIR, 'calculators');
 if (fs.existsSync(calculatorsHtmlDir)) {
   const htmlFiles = fs.readdirSync(calculatorsHtmlDir).filter(f => f.endsWith('.html'));
   for (const f of htmlFiles) {
     const slug = f.replace('.html', '');
+    if (REDIRECTED_FLAT_SLUGS.has(slug)) continue;
     // Clean URL served via server route
     registerUrl(`/calculators/${slug}`, {
       priority: '0.80',

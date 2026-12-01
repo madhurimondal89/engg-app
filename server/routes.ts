@@ -18,13 +18,33 @@ interface SharedCalculation {
 
 const sharedCalculations = new Map<string, SharedCalculation>();
 
+const FLAT_TO_NESTED_REDIRECTS: Record<string, string> = {
+  '/calculators/ohms-law': '/calculators/electrical/ohms-law',
+  '/calculators/capacitance': '/calculators/electrical/capacitance',
+  '/calculators/inductance': '/calculators/electrical/inductance',
+  '/calculators/lc-resonant': '/calculators/electrical/lc-resonant',
+  '/calculators/capacitor-charge': '/calculators/electrical/capacitor-charge',
+  '/calculators/resistor-color-code': '/calculators/electrical/resistor-color-code',
+  '/calculators/wheatstone-bridge': '/calculators/electrical/wheatstone-bridge',
+  '/calculators/factor-calculator': '/calculators/math/factor-calculator',
+};
+
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Redirect .html calculator URLs to clean non-.html canonical URLs before static middleware (301 Permanent)
-  app.get('/calculators/:calculator.html', (req, res) => {
-    return res.redirect(301, `/calculators/${req.params.calculator}`);
-  });
-  app.get('/calculators/:discipline/:calculator.html', (req, res) => {
-    return res.redirect(301, `/calculators/${req.params.discipline}/${req.params.calculator}`);
+  // 1) Redirect .html URLs to clean non-.html canonicals (and directly to nested URL if mapped)
+  app.use((req, res, next) => {
+    const cleanPath = req.path.replace(/\/+$/, '') || '/';
+    if (cleanPath.endsWith('.html')) {
+      const withoutHtml = cleanPath.slice(0, -5);
+      const target = FLAT_TO_NESTED_REDIRECTS[withoutHtml] || withoutHtml;
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      return res.redirect(301, target + qs);
+    }
+    const mapped = FLAT_TO_NESTED_REDIRECTS[cleanPath];
+    if (mapped) {
+      const qs = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
+      return res.redirect(301, mapped + qs);
+    }
+    return next();
   });
 
   // Serve static assets from public directory (without hijacking root index)

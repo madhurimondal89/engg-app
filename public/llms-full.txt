@@ -1,12 +1,12 @@
 # Engineering SuperHub - Complete Calculator Directory
-> 350 engineering calculators, 2D visualizers, and mathematical solvers.
+> 342 engineering calculators, 2D visualizers, and mathematical solvers.
 
 - https://engineering.calculatorfree.in/
 - https://engineering.calculatorfree.in/calculators
 - https://engineering.calculatorfree.in/calculators/beam-visualizer
 - https://engineering.calculatorfree.in/calculators/mohrs-circle
 - https://engineering.calculatorfree.in/calculators/phasor-visualizer
-- https://engineering.calculatorfree.in/calculators/factor-calculator
+- https://engineering.calculatorfree.in/calculators/math/factor-calculator
 - https://engineering.calculatorfree.in/calculators/electrical
 - https://engineering.calculatorfree.in/calculators/mechanical
 - https://engineering.calculatorfree.in/calculators/civil
@@ -227,7 +227,6 @@
 - https://engineering.calculatorfree.in/calculators/thermodynamics/work-done
 - https://engineering.calculatorfree.in/calculators/thermodynamics/cop
 - https://engineering.calculatorfree.in/calculators/thermodynamics/boiler-efficiency
-- https://engineering.calculatorfree.in/calculators/math/factor-calculator
 - https://engineering.calculatorfree.in/calculators/math/prime-factors
 - https://engineering.calculatorfree.in/calculators/math/gcf-lcm
 - https://engineering.calculatorfree.in/calculators/math/prime-checker
@@ -330,24 +329,17 @@
 - https://engineering.calculatorfree.in/calculators/battery-life
 - https://engineering.calculatorfree.in/calculators/beam-calculator
 - https://engineering.calculatorfree.in/calculators/cable-capacity
-- https://engineering.calculatorfree.in/calculators/capacitance
-- https://engineering.calculatorfree.in/calculators/capacitor-charge
 - https://engineering.calculatorfree.in/calculators/concrete-calculator
 - https://engineering.calculatorfree.in/calculators/faradays-law
 - https://engineering.calculatorfree.in/calculators/flux-calculator
 - https://engineering.calculatorfree.in/calculators/force-calculator
 - https://engineering.calculatorfree.in/calculators/impedance-calculator
-- https://engineering.calculatorfree.in/calculators/inductance
-- https://engineering.calculatorfree.in/calculators/lc-resonant
 - https://engineering.calculatorfree.in/calculators/lorentz-force
 - https://engineering.calculatorfree.in/calculators/motor-calculator
-- https://engineering.calculatorfree.in/calculators/ohms-law
 - https://engineering.calculatorfree.in/calculators/parallel-resistor
 - https://engineering.calculatorfree.in/calculators/power-calculator
 - https://engineering.calculatorfree.in/calculators/pressure-calculator
 - https://engineering.calculatorfree.in/calculators/rc-time-constant
-- https://engineering.calculatorfree.in/calculators/resistor-color-code
 - https://engineering.calculatorfree.in/calculators/stress-strain
 - https://engineering.calculatorfree.in/calculators/torque-calculator
 - https://engineering.calculatorfree.in/calculators/torque-conversion
-- https://engineering.calculatorfree.in/calculators/wheatstone-bridge

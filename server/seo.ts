@@ -185,10 +185,10 @@ function buildSsrBody(
     .join("");
 
   const studioLinks = Object.entries(STUDIOS)
-    .map(
-      ([id, info]) =>
-        `<li><a href="/calculators/${id}">${escapeHtml(info.h1)}</a> — ${escapeHtml(info.desc)}</li>`,
-    )
+    .map(([id, info]) => {
+      const href = id === "factor-calculator" ? "/calculators/math/factor-calculator" : `/calculators/${id}`;
+      return `<li><a href="${href}">${escapeHtml(info.h1)}</a> — ${escapeHtml(info.desc)}</li>`;
+    })
     .join("");
 
   const relatedHtml =
